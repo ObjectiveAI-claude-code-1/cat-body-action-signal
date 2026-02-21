@@ -1,0 +1,111 @@
+{
+  "type": "vector.function",
+  "output_length": {
+    "$starlark": "len(input)"
+  },
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "input_schema": {
+    "type": "array",
+    "description": "A collection of cat photographs to rank by how clearly each cat's body posture communicates a specific action, state, or intention.",
+    "minItems": 2,
+    "items": {
+      "type": "image",
+      "description": "A photograph of a cat whose body posture will be evaluated for postural specificity, physical intensity, and narrative momentum."
+    }
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Show me a photograph of a cat whose body is arranged in a posture so specific that you could immediately name the action or behavior just from how the body is shaped. I want to look at the cat and instantly say what it is doing — pouncing, leaping, kneading, stretching, arching in fear, stalking prey — based purely on how the torso, limbs, tail, and spine are positioned. The posture should map to a distinct, nameable behavior, not a generic sit, loaf, or neutral standing position."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are a feline body language expert who specializes in identifying physical energy and muscular commitment in cat postures. You look past surface aesthetics and focus entirely on the body: visible tension, effort, extension, compression, or their deliberate opposites like total boneless muscular release. You prize extremes of physical engagement over comfortable, unremarkable neutrality."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Show me a cat photograph where the body displays the most intense physical commitment you can find. I want to see a body that is fully invested in its current state — whether that means rigid locked limbs bracing against a threat, fully outstretched legs mid-leap, coiled compressed energy about to explode, or the complete gravity-surrendering collapse of deep sleep where the body has gone totally boneless. Anything but the comfortable middle ground where the muscles are doing their quiet minimum."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I’m looking for a very specific kind of cat photograph. I want one where the cat’s body looks like it was frozen mid-action — where you can feel that something just happened a moment before and something else will happen a moment after. The posture should feel fleeting, like the cat’s body is passing through a shape it will only hold for an instant."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "You want a photograph with strong narrative momentum — a body caught in transit rather than at rest. The kind of posture that implies a trajectory: a mid-leap where the cat was on a surface a fraction of a second ago and will land on another one shortly, a pre-pounce crouch vibrating with the action that hasn’t happened yet, or the rhythmic mid-motion of kneading paws. The opposite would be a posture with no temporal arc — a cat that could have been sitting that way for five seconds or five hours, where the body exists in a flat steady state. I’ll find you the most temporally charged image I can."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Exactly. Show me the photograph."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[item] for item in input]"
+      },
+      "output": {
+        "$jmespath": "output.scores"
+      }
+    }
+  ],
+  "description": "Ranks cat photographs by how clearly the cat's body posture communicates a specific action, state, or intention. Evaluates postural specificity, physical intensity, and narrative momentum of the body alone — ignoring cuteness, photo quality, or facial expression. Bodies that tell a clear story rank high; bodies merely present and quiet rank low."
+}
